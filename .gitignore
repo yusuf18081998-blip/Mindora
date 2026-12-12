@@ -11,6 +11,8 @@ next-env.d.ts
 # Ular GitHub Releases'ga qo'yiladi, manzili .env orqali beriladi.
 public/downloads/
 public/Mendora.apk
+public/Mendora-Setup-1.0.0.exe
+public/Mendora-1.0.0-x64.tar.gz
 Mendora.apk
 
 # Build chiqishlari (git'da saqlash kerak emas, Vercel o'zi quradi)

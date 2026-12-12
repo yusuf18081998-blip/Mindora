@@ -13,8 +13,16 @@
  * Agar yozilmasa — loyihadagi public papkasidagi fayl ishlatiladi
  * (kompyuterda ishlaganda shu holat bo'ladi).
  */
+// Bulutga (Vercel) chiqqanda mahalliy fayllar saytda bo'lmaydi,
+// shuning uchun standart (zaxira) manzil sifatida GitHub Releases ishlatiladi.
+const GITHUB_RELEASE =
+  "https://github.com/yusuf18081998-blip/Mindora/releases/download/v1.0.0";
+
 export const DOWNLOADS = {
-  android: process.env.NEXT_PUBLIC_APK_URL || "/Mendora.apk",
-  windows: process.env.NEXT_PUBLIC_WIN_URL || "/downloads/Mendora-Setup-1.0.0.exe",
-  linux: process.env.NEXT_PUBLIC_LINUX_URL || "/downloads/Mendora-1.0.0-x64.tar.gz",
+  android: process.env.NEXT_PUBLIC_APK_URL || `${GITHUB_RELEASE}/Mendora.apk`,
+  windows:
+    process.env.NEXT_PUBLIC_WIN_URL || `${GITHUB_RELEASE}/Mendora-Setup-1.0.0.exe`,
+  linux:
+    process.env.NEXT_PUBLIC_LINUX_URL ||
+    `${GITHUB_RELEASE}/Mendora-1.0.0-x64.tar.gz`,
 };

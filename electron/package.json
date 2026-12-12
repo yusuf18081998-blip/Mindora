@@ -1,0 +1,71 @@
+{
+  "name": "mendora-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mendora - o'quvchilar uchun AI yordamchi (desktop ilova)",
+  "homepage": "https://mendora.uz",
+  "author": "Mendora",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux",
+    "dist:all": "electron-builder -mwl"
+  },
+  "build": {
+    "appId": "uz.mendora.app",
+    "productName": "Mendora",
+    "directories": {
+      "output": "dist2",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "build/icon.png"
+    ],
+    "extraResources": [
+      {
+        "from": "../out",
+        "to": "app"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Mendora-Setup-${version}.exe",
+      "shortcutName": "Mendora"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.education",
+      "icon": "build/icon.png",
+      "identity": null,
+      "artifactName": "Mendora-${version}-${arch}.dmg"
+    },
+    "linux": {
+      "target": [
+        "tar.gz"
+      ],
+      "category": "Education",
+      "icon": "build/icon.png",
+      "artifactName": "Mendora-${version}-${arch}.${ext}",
+      "maintainer": "Mendora <info@mendora.uz>",
+      "synopsis": "Mendora - o'quvchilar uchun AI yordamchi"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}

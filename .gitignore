@@ -1,0 +1,21 @@
+node_modules
+.next
+out
+.env
+.env.local
+*.log
+.DS_Store
+next-env.d.ts
+
+# Katta yuklab olinadigan fayllar (GitHub 100 MB dan kattasini qabul qilmaydi).
+# Ular GitHub Releases'ga qo'yiladi, manzili .env orqali beriladi.
+public/downloads/
+public/Mendora.apk
+Mendora.apk
+
+# Build chiqishlari (git'da saqlash kerak emas, Vercel o'zi quradi)
+.static-build
+www
+electron/dist
+electron/dist2
+tsconfig.tsbuildinfo

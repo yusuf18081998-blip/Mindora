@@ -1,0 +1,43 @@
+====================================================
+MENDORA — EmailJS shabloni (nusxalab qo'yish uchun)
+====================================================
+
+EmailJS da: Email Templates -> Create New Template
+
+--- 1) "To Email" maydoni ---
+{{to_email}}
+
+--- 2) "Subject" maydoni ---
+Mendora: tasdiqlash kodi {{code}}
+
+--- 3) "Content" (HTML) maydoni ---
+Bu qismni to'liq nusxalab, Content maydoniga qo'ying:
+
+<div style="font-family:Arial,Helvetica,sans-serif;background:#f5f6f8;padding:24px">
+  <div style="max-width:480px;margin:0 auto;background:#ffffff;border-radius:16px;padding:28px;border:1px solid #e6e8ec">
+    <h1 style="margin:0 0 8px;font-size:20px;color:#1b2430">Mendora</h1>
+    <p style="margin:0 0 20px;font-size:14px;color:#5b6472">
+      Salom! Ro'yxatdan o'tishni yakunlash uchun quyidagi kodni ilovaga kiriting.
+    </p>
+    <div style="text-align:center;background:#eef2ff;border-radius:12px;padding:18px 10px;margin-bottom:20px">
+      <span style="font-size:32px;font-weight:bold;letter-spacing:8px;color:#4f46e5">{{code}}</span>
+    </div>
+    <p style="margin:0 0 8px;font-size:13px;color:#5b6472">
+      Kod 10 daqiqa amal qiladi.
+    </p>
+    <p style="margin:0;font-size:12px;color:#8b93a1">
+      Agar siz ro'yxatdan o'tmagan bo'lsangiz, bu xatni e'tiborsiz qoldiring.
+    </p>
+  </div>
+</div>
+
+--- 4) Shablondagi o'zgaruvchilar (Variables) ---
+to_email  -> foydalanuvchi emaili (ilova avtomatik yuboradi)
+code      -> 6 xonali kod (ilova avtomatik yuboradi)
+app_name  -> Mendora (ilova avtomatik yuboradi)
+
+Ilova shu uchtasini yuboradi, boshqa o'zgaruvchi qo'shsangiz {{ }} ichida bo'sh chiqadi.
+
+--- 5) Yakuniy qadam ---
+Save bosilgach, shablon ID sini (masalan template_ab12cd3) nusxalab,
+ilovadagi sozlamaga Template ID sifatida yozing.

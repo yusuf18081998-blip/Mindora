@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Mendora</string>
+    <string name="title_activity_main">Mendora</string>
+    <string name="package_name">com.mendora.app</string>
+    <string name="custom_url_scheme">com.mendora.app</string>
+</resources>

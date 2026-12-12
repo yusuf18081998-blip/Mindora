@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Zap,
   Globe,
+  Chrome,
   Copy,
   Share2,
   Check
@@ -23,6 +24,23 @@ import { InstallAppButton } from "@/components/pwa";
 import { DOWNLOADS } from "@/lib/download-urls";
 
 const PLATFORMS = [
+  {
+    id: "web",
+    name: { uz: "Web (brauzer)", en: "Web (browser)", ru: "Web (браузер)" },
+    icon: Chrome,
+    file: "/home",
+    status: "online",
+    description: {
+      uz: "Hech narsa yuklamasdan, to'g'ridan-to'g'ri brauzerda ishlaydi",
+      en: "Works right in the browser, no download",
+      ru: "Работает прямо в браузере, без скачивания",
+    },
+    step: {
+      uz: "«Brauzerda ochish» tugmasini bosing — tamom!",
+      en: "Press «Open in browser» — done!",
+      ru: "Нажмите «Открыть в браузере» — готово!",
+    },
+  },
   {
     id: "android",
     name: { uz: "Android", en: "Android", ru: "Android" },
@@ -158,6 +176,13 @@ export default function DownloadPage() {
               <Globe className="h-5 w-5" />
               Linux (.tar.gz)
             </a>
+            <a
+              href="/home"
+              className="flex items-center gap-2 rounded-full bg-emerald-600 px-8 py-4 text-lg font-bold text-white shadow-lg shadow-emerald-200 hover:bg-emerald-700 transition-all hover:scale-105"
+            >
+              <Chrome className="h-5 w-5" />
+              Web (brauzerda)
+            </a>
             <a 
               href="#platforms"
               className="flex items-center gap-2 rounded-full bg-white border border-ink-200 px-8 py-4 text-lg font-bold text-ink-700 hover:bg-ink-50 transition-all"
@@ -175,20 +200,20 @@ export default function DownloadPage() {
 
       {/* Platforms Grid */}
       <section id="platforms" className="container mx-auto px-4 -mt-16 relative z-10">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {PLATFORMS.map((platform) => (
             <div 
               key={platform.id}
               className={cn(
                 "group relative overflow-hidden rounded-3xl border bg-white p-8 transition-all duration-300",
-                platform.status === "available" || platform.status === "web"
+                platform.status === "available" || platform.status === "web" || platform.status === "online"
                   ? "border-ink-200 shadow-card hover:shadow-pop hover:-translate-y-1" 
                   : "border-ink-100 bg-ink-50/50 opacity-75"
               )}
             >
               <div className={cn(
                 "mb-6 flex h-14 w-14 items-center justify-center rounded-2xl transition-colors",
-                platform.status === "available" || platform.status === "web" ? "bg-brand-50 text-brand-600" : "bg-ink-100 text-ink-400"
+                platform.status === "available" || platform.status === "web" || platform.status === "online" ? "bg-brand-50 text-brand-600" : "bg-ink-100 text-ink-400"
               )}>
                 <platform.icon className="h-7 w-7" />
               </div>
@@ -204,6 +229,13 @@ export default function DownloadPage() {
                 >
                   Hozir yuklab olish <ArrowRight className="h-4 w-4" />
                 </a>
+              ) : platform.status === "online" ? (
+                <a
+                  href={platform.file}
+                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-600 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-700"
+                >
+                  Brauzerda ochish <ArrowRight className="h-4 w-4" />
+                </a>
               ) : platform.status === "web" ? (
                 <a
                   href="#desktop"
@@ -217,7 +249,7 @@ export default function DownloadPage() {
                 </span>
               )}
 
-              {platform.status === "web" && (
+              {(platform.status === "web" || platform.status === "online") && (
                 <p className="mt-2 text-xs leading-relaxed text-ink-400">{platform.step.uz}</p>
               )}
 
